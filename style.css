@@ -857,6 +857,10 @@ section {
   .site {
     max-width: 1200px;
   }
+  .pricing-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
 .services-grid {
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
