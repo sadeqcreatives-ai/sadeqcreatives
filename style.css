@@ -858,7 +858,9 @@ section {
   .site {
     max-width: 1200px;
   }
-
+.services-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
   .hero {
     padding: 60px;
   }
