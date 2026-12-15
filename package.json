@@ -1,0 +1,10 @@
+{
+  "name": "sadeqcreatives-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SadeqCreatives Design Studio website and quotation system",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}

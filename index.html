@@ -1,470 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="qkaa1seNvyO-4A7H02CJ-PxfizNlo1_uTRZN6-zt3c0" />
-  <title>Sadeq Creatives | Design, Brand, Print</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#330F0F">
+  <meta name="description" content="SadeqCreatives Design Studio — creative design, web design and website development for businesses and individuals.">
+  <title>SadeqCreatives | Design Studio</title>
+  <link rel="icon" href="assets/sadeqcreatives-logo.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="site">
-
-  <!-- NAVIGATION -->
+<div class="site-shell">
   <header class="navbar">
-    <a href="#home" class="logo">Sadeq<br>Creatives</a>
-
-    <nav class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#appointment">Offerings</a>
-      <a href="#about" class="about-link">About Us</a>
+    <a class="brand" href="#home" aria-label="SadeqCreatives home"><img src="assets/sadeqcreatives-logo.webp" alt="SadeqCreatives Design Studio logo"></a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation">☰</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#quote">Get a Quote</a><a href="#about" class="about-link">About</a>
     </nav>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-
-    <div class="hero-image">
-      <img
-        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80"
-        alt="Creative workspace"
-      >
-    </div>
-
-    <div class="hero-content">
-      <h1>Sadeq Creatives<br>UI/UX Designs</h1>
-
-      <p>
-        Sadeq Creatives helps businesses and individuals turn their
-        ideas into professional, eye-catching visual designs that
-        communicate clearly, build credibility, and attract the
-        right audience.
-      </p>
-
-      <div class="satisfaction">
-        100% Satisfaction<br>Guaranteed
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image"><img src="assets/hero.webp" alt="Professional at work in a creative office"></div>
+      <div class="hero-content">
+        <p class="eyebrow">SADEQCREATIVES DESIGN STUDIO</p>
+        <h1>Creative ideas.<br><span>Thoughtful design.</span></h1>
+        <p>We help businesses and individuals present their ideas with clear, professional visual design and practical digital experiences.</p>
+        <div class="satisfaction">Creative work shaped around your goals.</div>
+        <div class="hero-actions"><a class="button button-light" href="#quote">Request a quotation</a><a class="button button-outline" href="#services">Explore services</a></div>
       </div>
+    </section>
 
-      <div class="hero-actions">
-        <a href="#appointment" class="mini-button">Get a Service</a>
-        <a href="#services" class="mini-button">Our Offers</a>
+    <section class="services section-pad" id="services">
+      <div class="section-heading"><p class="eyebrow">WHAT WE DO</p><h2>Our creative <span>services</span></h2><p>Practical design services for brands, businesses and digital projects.</p></div>
+      <div class="services-grid">
+        <article class="service-card"><span class="service-number">01</span><h3>Flyer Design</h3><p>Clear, eye-catching flyers for business promotions, products, events and announcements.</p><a href="#quote">Request this service →</a></article>
+        <article class="service-card"><span class="service-number">02</span><h3>Poster / Banner Design</h3><p>Professional posters and banners that communicate your message and help your brand stand out.</p><a href="#quote">Request this service →</a></article>
+        <article class="service-card"><span class="service-number">03</span><h3>Web Design</h3><p>Attractive website layouts planned around your brand, audience and business goals.</p><a href="#quote">Request this service →</a></article>
+        <article class="service-card"><span class="service-number">04</span><h3>UI/UX Design</h3><p>User-focused interface design that makes digital products easier to understand and use.</p><a href="#quote">Request this service →</a></article>
+        <article class="service-card"><span class="service-number">05</span><h3>Full Functional Website Development</h3><p>Website development for agreed project requirements, features and delivery scope.</p><a href="#quote">Request this service →</a></article>
       </div>
-    </div>
+    </section>
 
-  </section>
+    <section class="pricing section-pad" id="pricing">
+      <div class="section-heading light-heading"><p class="eyebrow">STARTING PRICES</p><h2>Simple, transparent <span>pricing</span></h2><p>Website development estimates. Your final quotation is confirmed after reviewing your requirements.</p></div>
+      <div class="pricing-grid">
+        <article class="price-card"><span class="plan-tag">Starter</span><h3>Landing Page</h3><p class="plan-description">A focused single-page website for a product, service or small business.</p><div class="price">₦50,000 <small>starting fee</small></div><ul><li>One page</li><li>Responsive layout</li><li>Basic contact section</li><li>Project scope agreed first</li></ul><a class="price-button" href="#quote" data-package="Landing page">Request estimate →</a></article>
+        <article class="price-card popular"><span class="plan-tag">Proposed starting rate</span><h3>Portfolio Website</h3><p class="plan-description">A professional place to showcase work, skills, projects and contact details.</p><div class="price">₦70,000 <small>provisional estimate</small></div><ul><li>Up to 3 pages</li><li>Portfolio section</li><li>Responsive layout</li><li>Scope confirmed before approval</li></ul><a class="price-button" href="#quote" data-package="Portfolio website">Request estimate →</a></article>
+        <article class="price-card"><span class="plan-tag">Proposed starting rate</span><h3>Business Website</h3><p class="plan-description">A multi-page website introducing your business, services and contact options.</p><div class="price">₦100,000 <small>provisional estimate</small></div><ul><li>Up to 5 pages</li><li>About and services sections</li><li>Contact / enquiry form</li><li>Scope confirmed before approval</li></ul><a class="price-button" href="#quote" data-package="Business website">Request estimate →</a></article>
+        <article class="price-card"><span class="plan-tag">Manual quotation</span><h3>E-commerce Website</h3><p class="plan-description">Online stores require assessment of products, orders, payment and administration needs.</p><div class="price">Custom <small>quotation</small></div><ul><li>Product catalogue assessment</li><li>Cart and order requirements</li><li>Payment integration review</li><li>Manual project review</li></ul><a class="price-button" href="#quote" data-package="E-commerce website">Discuss project →</a></article>
+        <article class="price-card"><span class="plan-tag">Manual quotation</span><h3>Custom Web Application</h3><p class="plan-description">Specialised platforms with accounts, dashboards, databases or integrations.</p><div class="price">Custom <small>quotation</small></div><ul><li>Feature assessment</li><li>Database and dashboard review</li><li>Collaboration if required</li><li>Manual project review</li></ul><a class="price-button" href="#quote" data-package="Custom web application">Discuss project →</a></article>
+      </div>
+      <p class="pricing-note">The ₦50,000 landing-page fee is the proposed starting rate. Portfolio and business website rates are provisional. Domain and hosting charges are checked and itemised in your final quotation.</p>
+    </section>
 
-<!-- SERVICES -->
-<section class="services" id="services">
-
-  <div class="services-grid">
-
-    <article class="service-card">
-      <span class="service-number">01</span>
-      <h2>Flyer Design</h2>
-      <p>
-        Creative and eye-catching flyers designed to
-        promote your business, products, events and services.
-      </p>
-      <a href="#appointment">Explore →</a>
-    </article>
-
-    <article class="service-card">
-      <span class="service-number">02</span>
-      <h2>Poster / Banner Design</h2>
-      <p>
-        Professional posters and banners that communicate
-        your message and make your brand stand out.
-      </p>
-      <a href="#appointment">Explore →</a>
-    </article>
-
-    <article class="service-card">
-      <span class="service-number">03</span>
-      <h2>Web Design</h2>
-      <p>
-        Attractive and responsive website designs
-        tailored to your brand and business needs.
-      </p>
-      <a href="#appointment">Explore →</a>
-    </article>
-
-    <article class="service-card">
-      <span class="service-number">04</span>
-      <h2>UI/UX Design</h2>
-      <p>
-        User-friendly digital interfaces designed
-        to create clear and enjoyable experiences.
-      </p>
-      <a href="#appointment">Explore →</a>
-    </article>
-
-    <article class="service-card">
-      <span class="service-number">05</span>
-      <h2>Full Functional Website Development</h2>
-      <p>
-        Complete website development for businesses
-        and individuals, based on project requirements.
-      </p>
-      <a href="#appointment">Explore →</a>
-    </article>
-
-  </div>
-</section>
-
-
- 
-<!-- PRICING -->
-<section class="pricing" id="pricing">
-
-  <div class="pricing-heading">
-    <p class="eyebrow">PRICING</p>
-    <h2>Simple, Transparent <span>Pricing</span></h2>
-    <p>
-      Choose a website package that fits your needs.
-      Custom projects can be discussed.
-    </p>
-  </div>
-
-  <div class="pricing-grid">
-
-    <article class="price-card">
-      <span class="plan-tag">Starter</span>
-      <h3>Landing Page</h3>
-
-      <p class="plan-description">
-        A clean, responsive single-page website for individuals,
-        products and small businesses.
-      </p>
-
-      <div class="price">₦50,000 <small>/ starting</small></div>
-
-      <ul>
-        <li>1 website page</li>
-        <li>Responsive design</li>
-        <li>Basic contact section</li>
-        <li>Basic website setup</li>
-        <li>Two revision rounds</li>
-      </ul>
-
-      <a href="#appointment" class="price-button">Choose Starter →</a>
-    </article>
-
-    <article class="price-card popular">
-      <span class="plan-tag">Popular</span>
-      <h3>Portfolio Website</h3>
-
-      <p class="plan-description">
-        A professional online portfolio to showcase your
-        work, skills and services.
-      </p>
-
-      <div class="price">₦70,000 <small>/ starting</small></div>
-
-      <ul>
-        <li>Up to 3 pages</li>
-        <li>Responsive design</li>
-        <li>Portfolio section</li>
-        <li>Contact information</li>
-        <li>Two revision rounds</li>
-      </ul>
-
-      <a href="#appointment" class="price-button">Choose Portfolio →</a>
-    </article>
-
-    <article class="price-card">
-      <span class="plan-tag">Professional</span>
-      <h3>Business Website</h3>
-
-      <p class="plan-description">
-        A professional website to present your business,
-        services and brand identity.
-      </p>
-
-      <div class="price">₦100,000 <small>/ starting</small></div>
-
-      <ul>
-        <li>Up to 5 pages</li>
-        <li>Responsive design</li>
-        <li>Services and about sections</li>
-        <li>Contact or enquiry form</li>
-        <li>Two revision rounds</li>
-      </ul>
-
-      <a href="#appointment" class="price-button">Choose Business →</a>
-    </article>
-
-    <article class="price-card">
-      <span class="plan-tag">Custom</span>
-      <h3>E-commerce Website</h3>
-
-      <p class="plan-description">
-        An online store with product listings and
-        shopping functionality.
-      </p>
-
-      <div class="price">Custom <small>/ quotation</small></div>
-
-      <ul>
-        <li>Product catalogue</li>
-        <li>Shopping cart requirements</li>
-        <li>Payment integration assessment</li>
-        <li>Custom functionality</li>
-        <li>Manual project review</li>
-      </ul>
-
-      <a href="#appointment" class="price-button">Request a Quote →</a>
-    </article>
-
-    <article class="price-card">
-      <span class="plan-tag">Advanced</span>
-      <h3>Custom Web Application</h3>
-
-      <p class="plan-description">
-        Tailored digital solutions for specialised
-        business requirements.
-      </p>
-
-      <div class="price">Custom <small>/ quotation</small></div>
-
-      <ul>
-        <li>Database requirements</li>
-        <li>Admin dashboard assessment</li>
-        <li>Advanced functionality</li>
-        <li>Custom integrations</li>
-        <li>Manual project review</li>
-      </ul>
-
-      <a href="#appointment" class="price-button">Discuss Project →</a>
-    </article>
-
-  </div>
-
-  <p class="pricing-note">
-    Prices are starting estimates in Nigerian Naira.
-    Domain registration, hosting and additional features
-    will be itemized in the final quotation.
-  </p>
-
-</section>
-
-
-  <!-- APPOINTMENT -->
-  <section class="appointment" id="appointment">
-
-    <div class="appointment-copy">
-      <h2>
-        Sadeq Creatives<br>
-        <span>UI/UX Designs</span>
-      </h2>
-
-      <p>
-        We combine creativity, attention to detail, and a clear
-        understanding of your ideas to create designs that feel
-        professional, purposeful, and true to your brand.
-      </p>
-    </div>
-
-    <div class="appointment-content">
-
-      <h2 class="form-heading">
-        Get a Service<br>
-        <span>Schedule Your Appointment</span> Today!
-      </h2>
-
-      <form id="appointment-form">
-
-        <div class="form-row">
-
-          <div class="form-group">
-            <label for="client-name">Full Name *</label>
-            <input
-              id="client-name"
-              name="name"
-              type="text"
-              placeholder="Your full name"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="client-email">Email Address *</label>
-            <input
-              id="client-email"
-              name="email"
-              type="email"
-              placeholder="Your email"
-              required
-            >
-          </div>
-
+    <section class="quote-section section-pad" id="quote">
+      <div class="quote-copy"><p class="eyebrow">LET'S DISCUSS YOUR PROJECT</p><h2>Tell us what you <span>want to create.</span></h2><p>Share your requirements and budget. The estimate shown is preliminary; we review every request before sending a final quotation.</p><div class="quote-promise"><strong>Payment arrangement</strong><br>Approved projects are planned around a 50% initial deposit and 50% balance at the agreed handover milestone.</div></div>
+      <form class="quote-form" id="quotation-form">
+        <h3>Request a quotation</h3>
+        <div class="form-grid">
+          <label>Full name *<input name="name" autocomplete="name" required maxlength="100" placeholder="Your full name"></label>
+          <label>Email address *<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"></label>
+          <label>WhatsApp / phone *<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="Your phone number"></label>
+          <label>Service *<select name="service" id="service" required><option value="">Choose a service</option><option>Flyer Design</option><option>Poster / Banner Design</option><option>Web Design</option><option>UI/UX Design</option><option>Full Functional Website Development</option></select></label>
+          <label class="full-width">Website category (if requesting website development)<select name="website_type" id="website-type"><option value="">Not applicable / select if relevant</option><option value="Landing page">Landing page</option><option value="Portfolio website">Portfolio website</option><option value="Business website">Business website</option><option value="E-commerce website">E-commerce website</option><option value="Custom web application">Custom web application</option></select></label>
+          <label>Number of pages (estimate)<select name="pages" id="pages"><option value="1">1 page</option><option value="2">2 pages</option><option value="3">3 pages</option><option value="4">4 pages</option><option value="5">5 pages</option><option value="6+">6 or more</option><option value="Not sure">Not sure</option></select></label>
+          <label>Design / feature level<select name="complexity" id="complexity"><option value="Standard">Standard</option><option value="More advanced">More advanced</option><option value="Not sure">Not sure — advise me</option></select></label>
+          <label>Do you need a domain name? *<select name="domain_needed" id="domain-needed" required><option value="">Choose one</option><option value="Yes">Yes — include registration in quotation</option><option value="Already have a domain">I already have a domain</option><option value="Need advice">I need advice</option></select></label>
+          <label>Preferred domain extension<select name="domain_extension" id="domain-extension"><option value="Not sure">Not sure</option><option value=".com">.com</option><option value=".com.ng">.com.ng</option><option value=".ng">.ng</option><option value="Other">Other</option></select></label>
+          <label>Hosting preference *<select name="hosting" required><option value="">Choose hosting preference</option><option value="Free hosting if suitable">Free hosting if suitable</option><option value="Paid hosting">Paid hosting</option><option value="I need advice">I need advice</option><option value="Already have hosting">I already have hosting</option></select></label>
+          <label>Your budget range<select name="budget"><option value="Not specified">Choose budget</option><option>Below ₦50,000</option><option>₦50,000 – ₦100,000</option><option>₦100,000 – ₦200,000</option><option>₦200,000 – ₦500,000</option><option>Above ₦500,000</option><option>Open to discussion</option></select></label>
+          <label class="full-width">Additional features (optional)<select name="features" id="features"><option value="None specified">No additional feature selected</option><option value="Contact / enquiry form">Contact / enquiry form</option><option value="Booking / appointment system">Booking / appointment system</option><option value="Admin dashboard or database">Admin dashboard or database</option><option value="Online payment integration">Online payment integration</option><option value="Several advanced features">Several advanced features</option></select></label>
+          <label class="full-width">Tell us about your project *<textarea name="details" required minlength="10" maxlength="3000" rows="5" placeholder="What do you need? Include the purpose, pages, features and any deadline you have in mind."></textarea></label>
         </div>
-
-        <div class="form-row">
-
-          <div class="form-group">
-            <label for="client-phone">WhatsApp Number *</label>
-            <input
-              id="client-phone"
-              name="phone"
-              type="tel"
-              placeholder="Your phone number"
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="client-budget">Budget</label>
-            <select id="client-budget" name="budget">
-              <option value="">Choose budget</option>
-              <option>Below $10</option>
-              <option>$10–$30</option>
-              <option>$30–$50</option>
-              <option>Above $50</option>
-              <option>Let's discuss</option>
-            </select>
-          </div>
-
-        </div>
-
-        <div class="form-group">
-          <label for="client-service">Choose Service *</label>
-          <select id="client-service" name="service" required>
-            <option value="">Choose a service</option>
-            <option>Wireframing</option>
-            <option>UI Design</option>
-            <option>Prototyping</option>
-            <option>Usability Testing</option>
-            <option>Graphic Design</option>
-            <option>Website Design</option>
-            <option>Other</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="client-message">Project Details *</label>
-          <textarea
-            id="client-message"
-            name="message"
-            placeholder="Tell us about your project..."
-            required
-          ></textarea>
-        </div>
-
-        <button type="submit" class="submit-button">
-          Request a Service →
-        </button>
-
-        <p id="form-status" class="form-status" aria-live="polite"></p>
-
-        <div id="contact-options" class="contact-options" hidden>
-          <a
-            id="whatsapp-link"
-            class="contact-link"
-            href="#"
-            target="_blank"
-            rel="noopener"
-          >
-            Send with WhatsApp
-          </a>
-
-          <a id="email-link" class="contact-link email" href="#">
-            Send with Email
-          </a>
-        </div>
-
-        <p class="form-note">
-          Choose WhatsApp or email to send your inquiry.
-        </p>
-
+        <div class="estimate-panel" id="estimate-panel" aria-live="polite"><span class="estimate-label">Preliminary website estimate</span><strong id="estimate-value">Select a website category to see an estimate</strong><p id="estimate-note">Domain and hosting costs are verified and added to the final quotation. Advanced projects require manual review.</p></div>
+        <button class="button button-submit" id="submit-quote" type="submit">Submit quotation request →</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <p class="form-footnote">Submitting this form does not confirm a booking or final price. We will review your request and contact you by email.</p>
       </form>
+    </section>
 
-    </div>
-  </section>
+    <section class="about section-pad" id="about"><p class="eyebrow">ABOUT SADEQCREATIVES</p><h2>Design with purpose.<br><span>Build with clarity.</span></h2><p>SadeqCreatives Design Studio helps individuals and businesses communicate their ideas through thoughtful visual design and digital experiences. Every project begins with understanding your goals and agreeing on a realistic scope.</p></section>
+  </main>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-
-    <p class="about-label">About Designing Agency</p>
-
-    <h2>Why Should <span>You Choose</span> Our Services?</h2>
-
-    <p>
-      We combine creativity, attention to detail, and a clear
-      understanding of your ideas to create designs that feel
-      professional, purposeful, and true to your brand.
-    </p>
-
-  </section>
-
-  <!-- FOOTER -->
   <footer class="footer">
-
-    <div class="footer-grid">
-
-      <div>
-        <h2 class="footer-logo">Sadeq<br>Creatives</h2>
-
-        <p>
-          Creative design solutions that help your business
-          look professional and stand out.
-        </p>
-      </div>
-
-      <div>
-        <h3>QUICK LINKS</h3>
-        <a href="#home">Home</a>
-        <a href="#services">Work</a>
-        <a href="#pricing">Services</a>
-        <a href="#about">About</a>
-      </div>
-
-      <div>
-        <h3>SERVICES</h3>
-        <a href="#services">Graphic Design</a>
-        <a href="#services">Branding</a>
-        <a href="#services">UI/UX Design</a>
-        <a href="#services">Prototyping</a>
-      </div>
-
-      <div class="footer-contact">
-        <h3>CONTACT</h3>
-
-        <a
-          href="https://wa.me/2349126317546"
-          target="_blank"
-          rel="noopener"
-        >+234 912 631 7546</a>
-
-        <a href="mailto:sadeqcreatives@gmail.com">
-          sadeqcreatives@gmail.com
-        </a>
-
-        <p>Ningi, Bauchi State, Nigeria</p>
-      </div>
-
-    </div>
-
-    <div class="social-links">
-      <a href="https://wa.me/2349126317546" target="_blank" rel="noopener">
-        WhatsApp
-      </a>
-
-      <a href="mailto:sadeqcreatives@gmail.com">Email</a>
-    </div>
-
-    <div class="footer-bottom">
-      <p>
-        © <span id="current-year"></span>
-        Sadeq Creatives. All rights reserved.
-      </p>
-    </div>
-
+    <div class="footer-shade"><div class="footer-grid">
+      <div><img class="footer-logo" src="assets/sadeqcreatives-logo.webp" alt="SadeqCreatives Design Studio"><p>Creative design solutions for businesses and individuals.</p></div>
+      <div><h3>QUICK LINKS</h3><a href="#home">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About</a></div>
+      <div><h3>SERVICES</h3><a href="#services">Flyer Design</a><a href="#services">Poster / Banner Design</a><a href="#services">Web Design</a><a href="#services">UI/UX Design</a><a href="#services">Website Development</a></div>
+      <div><h3>CONTACT</h3><a href="mailto:sadeqcreatives@gmail.com">sadeqcreatives@gmail.com</a><a href="https://wa.me/2349126317546" target="_blank" rel="noopener">+234 912 631 7546</a><p>Ningi, Bauchi State, Nigeria</p></div>
+    </div><div class="footer-bottom">© <span id="current-year"></span> SadeqCreatives Design Studio. All rights reserved. <a href="admin.html">Admin</a></div></div>
   </footer>
-
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
 </html>

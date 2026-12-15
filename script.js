@@ -1,137 +1,78 @@
+/* SadeqCreatives public quotation form. Secrets are kept in Netlify environment variables. */
+const ADMIN_EMAIL = 'sadeqcreatives@gmail.com';
+const form = document.getElementById('quotation-form');
+const statusEl = document.getElementById('form-status');
+const submitButton = document.getElementById('submit-quote');
+const typeEl = document.getElementById('website-type');
+const pagesEl = document.getElementById('pages');
+const complexityEl = document.getElementById('complexity');
+const estimateValue = document.getElementById('estimate-value');
+const estimateNote = document.getElementById('estimate-note');
+document.getElementById('current-year').textContent = new Date().getFullYear();
 
-/* ===== SADEQ CREATIVES CONTACT DETAILS ===== */
+const menuButton = document.getElementById('menu-toggle');
+const nav = document.getElementById('nav-links');
+menuButton?.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(open));
+});
+nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open'); menuButton?.setAttribute('aria-expanded', 'false');
+}));
 
-const BUSINESS_WHATSAPP = "2349126317546";
-const BUSINESS_EMAIL = "sadeqcreatives@gmail.com";
+document.querySelectorAll('[data-package]').forEach(link => link.addEventListener('click', () => {
+  const pkg = link.dataset.package;
+  const map = {'Landing page':'Landing page','Portfolio website':'Portfolio website','Business website':'Business website','E-commerce website':'E-commerce website','Custom web application':'Custom web application'};
+  typeEl.value = map[pkg] || '';
+  document.getElementById('service').value = 'Full Functional Website Development';
+  updateEstimate();
+}));
 
-/* ===== SUPABASE CONNECTION ===== */
+function estimate() {
+  const type = typeEl.value;
+  const pages = pagesEl.value;
+  const complexity = complexityEl.value;
+  const bases = {'Landing page':50000,'Portfolio website':70000,'Business website':100000};
+  if (!type) return {amount:null,manual:false,note:'Domain and hosting costs are verified and added to the final quotation. Advanced projects require manual review.'};
+  if (!Object.hasOwn(bases,type)) return {amount:null,manual:true,note:'This project needs a manual assessment. We will review the requested features, delivery scope and any specialist support required.'};
+  let amount = bases[type];
+  const pageCount = Number.parseInt(pages,10);
+  const included = type === 'Landing page' ? 1 : type === 'Portfolio website' ? 3 : 5;
+  if (Number.isFinite(pageCount) && pageCount > included) amount += (pageCount-included)*10000;
+  if (complexity === 'More advanced') amount += 20000;
+  return {amount,manual:false,note:'Preliminary development estimate only. Domain registration is included as an item in the final quotation after the current registrar price is verified. Hosting is priced according to your preference.'};
+}
+function updateEstimate() {
+  const result = estimate();
+  estimateValue.textContent = result.manual ? 'Manual quotation required' : result.amount === null ? 'Select a website category to see an estimate' : `₦${result.amount.toLocaleString('en-NG')} estimated development fee`;
+  estimateNote.textContent = result.note;
+}
+[typeEl,pagesEl,complexityEl].forEach(el => el.addEventListener('change',updateEstimate));
+updateEstimate();
 
-// Replace these two placeholders with your own values.
-// Use your BASE Project URL, without /rest/v1/ at the end.
-// Use your publishable key, NEVER a secret/service_role key.
-
-const SUPABASE_URL = "https://ggrixtcvslhmsnfjjiwq.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9s-vlv4eHrm3dPY3LT5mOA_tPx13joi";
-
-/* ===== SELECT FORM ELEMENTS ===== */
-
-const form = document.getElementById("appointment-form");
-const statusMessage = document.getElementById("form-status");
-const contactOptions = document.getElementById("contact-options");
-const whatsappLink = document.getElementById("whatsapp-link");
-const emailLink = document.getElementById("email-link");
-const submitButton = form.querySelector('button[type="submit"]');
-
-/* ===== UPDATE COPYRIGHT YEAR ===== */
-
-document.getElementById("current-year").textContent =
-  new Date().getFullYear();
-
-/* ===== HANDLE APPOINTMENT FORM ===== */
-
-form.addEventListener("submit", async function (event) {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
-
-  const name = document.getElementById("client-name").value.trim();
-  const email = document.getElementById("client-email").value.trim();
-  const phone = document.getElementById("client-phone").value.trim();
-  const budget = document.getElementById("client-budget").value;
-  const service = document.getElementById("client-service").value;
-  const details = document.getElementById("client-message").value.trim();
-
-  if (
-    !SUPABASE_URL.startsWith("https://") ||
-    SUPABASE_PUBLISHABLE_KEY.startsWith("YOUR_")
-  ) {
-    statusMessage.textContent =
-      "The database connection is not configured yet.";
-    return;
-  }
-
-  const message = `
-SADEQ CREATIVES - NEW SERVICE INQUIRY
-
-Customer Name: ${name}
-Customer Email: ${email}
-Customer WhatsApp: ${phone}
-Service Requested: ${service}
-Budget: ${budget || "Not specified"}
-
-Project Details:
-${details}
-  `.trim();
-
-  const encodedMessage = encodeURIComponent(message);
-
-  // Prepare the existing contact options.
-  whatsappLink.href =
-    "https://wa.me/" +
-    BUSINESS_WHATSAPP +
-    "?text=" +
-    encodedMessage;
-
-  emailLink.href =
-    "mailto:" +
-    BUSINESS_EMAIL +
-    "?subject=" +
-    encodeURIComponent("New Sadeq Creatives Service Inquiry") +
-    "&body=" +
-    encodedMessage;
-
-  // Prevent duplicate submissions while saving.
+  statusEl.textContent = '';
+  if (!form.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(form).entries());
+  const result = estimate();
+  data.estimate_amount = result.amount;
+  data.manual_review = result.manual;
+  data.admin_email = ADMIN_EMAIL;
   submitButton.disabled = true;
-  statusMessage.textContent = "Saving your request...";
-  contactOptions.hidden = true;
-
+  submitButton.textContent = 'Submitting request…';
   try {
-    const response = await fetch(
-      SUPABASE_URL.replace(/\/+$/, "") + "/rest/v1/appointment",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_PUBLISHABLE_KEY,
-          "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY,
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({
-          client_name: name,
-          email: email,
-          whatsapp: phone,
-          service: service,
-          budget: budget || null,
-          message: details,
-          status: "pending"
-        })
-      }
-    );
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(errorText || "Database request failed.");
-    }
-
-    statusMessage.textContent =
-      "Your request has been saved! Choose WhatsApp or email to contact us.";
-    form.reset();
-
-    contactOptions.hidden = false;
-
-    contactOptions.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest"
+    const response = await fetch('/.netlify/functions/submit-quotation', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
     });
-
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || 'We could not submit your request. Please try again.');
+    form.reset(); updateEstimate();
+    statusEl.textContent = 'Thank you. Your quotation request has been received. A confirmation email will be sent if email delivery is configured.';
   } catch (error) {
-    console.error("Appointment submission error:", error);
-
-    statusMessage.textContent =
-      "We couldn't save your request. Please try again. Your WhatsApp option is still available.";
-
-    // Keep WhatsApp available even if the database fails.
-    contactOptions.hidden = false;
-
+    statusEl.textContent = error.message + ' If this is a setup preview, the server functions may not be configured yet.';
   } finally {
     submitButton.disabled = false;
+    submitButton.textContent = 'Submit quotation request →';
   }
 });
